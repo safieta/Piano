@@ -1,4 +1,9 @@
 const pianokeys = document.querySelectorAll(".piano-keys .key");
+const volumeSlider = document.querySelector(".volume-slider input");
+const keysCheckbox = document.querySelector(".keys-checkbox input");
+
+// Volume par défaut
+let volume = 0.3;
 
 // Fréquences des notes (en Hz) - octave 4
 const noteFrequencies = {
@@ -37,7 +42,7 @@ const playTune = (key) => {
     oscillator.frequency.value = frequency;
     oscillator.type = 'triangle';
 
-    gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+    gainNode.gain.setValueAtTime(volume, audioContext.currentTime);
     gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
 
     oscillator.start(audioContext.currentTime);
@@ -61,3 +66,15 @@ const pressedKey = (e) => {
 };
 
 document.addEventListener("keydown", pressedKey);
+
+// Contrôle du volume
+volumeSlider.addEventListener("input", (e) => {
+    volume = e.target.value / 100;
+});
+
+// Afficher/masquer les touches
+keysCheckbox.addEventListener("change", (e) => {
+    pianokeys.forEach((key) => {
+        key.classList.toggle("hide", !e.target.checked);
+    });
+});
